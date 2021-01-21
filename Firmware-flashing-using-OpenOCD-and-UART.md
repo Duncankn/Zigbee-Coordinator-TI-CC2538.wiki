@@ -92,17 +92,17 @@ Then, select finish to exit the configuration and reboot the Raspberry Pi
 ### Using CC2538-bsl (https://github.com/JelmerT/cc2538-bsl)
 This script uses the pyserial package to communicate with the serial port and chip (https://pypi.org/project/pyserial/). You can install it by running 
 ```
-pip install pyserial
+pip3 install pyserial
 ```
 
 If you want to be able to program your device from an Intel Hex file, you will need to install the IntelHex package: https://pypi.python.org/pypi/IntelHex 
 ```
-pip install intelhex
+pip3 install intelhex
 ```
 
 The script will try to auto-detect whether your firmware is a raw binary or an Intel Hex by using python-magic: (https://pypi.python.org/pypi/python-magic). You can install it by running 
 ```
-pip install python-magic
+pip3 install python-magic
 ``` 
 Please bear in mind that installation of python-magic may have additional dependencies, depending on your OS: (https://github.com/ahupp/python-magic#dependencies).
 
