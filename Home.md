@@ -13,4 +13,4 @@ There are the 3D rendering of the PCB broad.
 ![](https://raw.githubusercontent.com/Duncankn/Zigbee-Coordinator-TI-CC2538/main/images/PCB3D.PNG) 
 ![](https://raw.githubusercontent.com/Duncankn/Zigbee-Coordinator-TI-CC2538/main/images/PCB3D_rear.PNG)
 
-This Zigbee coordinator is flashed the firmware through Raspberry Pi, there is another tutorial for firmware flashing.
+This Zigbee coordinator is flashed the firmware through Raspberry Pi, there is another [tutorial for firmware flashing](https://github.com/Duncankn/Zigbee-Coordinator-TI-CC2538/wiki/Firmware-flashing-using-OpenOCD-and-UART).
