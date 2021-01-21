@@ -83,9 +83,9 @@ sudo raspi-config
 Then, select Interface Options, then select P6 Serial Port.
 There are 2 questions for serial port setup
 1. Would you like a login shell to be accessible over serial?
-   select <No>
+   select No
 2. Would you like the serial port hardware to be enabled?
-   select <Yes>
+   select Yes
 
 Then, select finish to exit the configuration and reboot the Raspberry Pi
 
