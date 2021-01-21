@@ -1,4 +1,4 @@
-This Tutorial is reference from @hwhw/cc2538-and-openocd.md (https://gist.github.com/hwhw/fc43892785aa84913d03495c97b0f25a).
+On previous article, I have introduced my new Zigbee coordinator with CC2538 module which is working on Home Assistant on my projects. and in this article, I am going to note it down the steps for flashing a brand new PCBA from factory.
 
 There are 2 steps to complete the firmware flashing.
 1. We can access the internal flash of CC2538 by using OpenOCD through JTAG and erase the flash CCA and clear the flags.
@@ -132,3 +132,6 @@ sudo python3 cc2538-bsl.py -e -w -v -p /dev/ttyS0 ~/zigbee-firmware/ti/coordinat
 The flashing is completed!
 
 You can find more info on the different options by executing ```python3 cc2538-bsl.py -h```
+
+Reference
+This Tutorial is reference from @hwhw/cc2538-and-openocd.md (https://gist.github.com/hwhw/fc43892785aa84913d03495c97b0f25a).
