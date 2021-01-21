@@ -76,3 +76,59 @@ First make the connection as the table below:
 |RX                          |GPIO14(TxD)      |Pin 8               |
 |GND                         |Ground           |Pin 6               |
 
+For this case, I am using Raspberry Pi 4, and I need to activate the UART port by entering Raspberry Pi configuration
+```
+sudo raspi-config
+```
+Then, select Interface Options, then select P6 Serial Port.
+There are 2 questions for serial port setup
+1. Would you like a login shell to be accessible over serial?
+   select <No>
+2. Would you like the serial port hardware to be enabled?
+   select <Yes>
+
+Then, select finish to exit the configuration and reboot the Raspberry Pi
+
+### Using CC2538-bsl (https://github.com/JelmerT/cc2538-bsl)
+This script uses the pyserial package to communicate with the serial port and chip (https://pypi.org/project/pyserial/). You can install it by running 
+```
+pip install pyserial
+```
+
+If you want to be able to program your device from an Intel Hex file, you will need to install the IntelHex package: https://pypi.python.org/pypi/IntelHex 
+```
+pip install intelhex
+```
+
+The script will try to auto-detect whether your firmware is a raw binary or an Intel Hex by using python-magic: (https://pypi.python.org/pypi/python-magic). You can install it by running 
+```
+pip install python-magic
+``` 
+Please bear in mind that installation of python-magic may have additional dependencies, depending on your OS: (https://github.com/ahupp/python-magic#dependencies).
+
+If python-magic is not installed, the script will try to auto-detect the firmware type by looking at the filename extension, but this is sub-optimal. If the extension is .hex, .ihx or .ihex, the script will assume that the firmware is an Intel Hex file. In all other cases, the firmware will be treated as raw binary.
+
+Then, download the script by
+```
+cd ~
+git clone https://github.com/JelmerT/cc2538-bsl.git
+```
+Then, enter the directory of cc2538-bsl
+```
+cd cc2538-bsl
+```
+To flash the firmware to Zigbee coordinator, please do the following procedure.
+1. Disconnect 3.3V wire
+2. Press and hold ```SW1```(reset button) + ```SW2``` (flash button)
+3. reconnect 3.3V wire
+4. release ```SW1```
+5. then, release ```SW2```
+now, the broad should enter the bootloader mode.
+
+Finally, flash the firmware by
+```
+sudo python3 cc2538-bsl.py -e -w -v -p /dev/ttyS0 ~/zigbee-firmware/ti/coordinator/cc2538_cc2592/JH_2538_2592_ZNP_USB_20201010.hex
+```
+The flashing is completed!
+
+You can find more info on the different options by executing ```python3 cc2538-bsl.py -h```
